@@ -6,8 +6,6 @@ const authController = require("../controllers/auth/authController");
 const {
   signupValidation,
   loginValidation,
-  verifyOtpValidation,
-  resendOtpValidation,
   validateRequest,
   resetPasswordValidation,
   resetValidation,
@@ -22,35 +20,12 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-const otpLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 5,
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-
 router.post(
   "/signup",
   authLimiter,
   signupValidation,
   validateRequest,
   authController.signup,
-);
-
-router.post(
-  "/verify-otp",
-  otpLimiter,
-  verifyOtpValidation,
-  validateRequest,
-  authController.verifyEmail,
-);
-
-router.post(
-  "/resend-otp",
-  otpLimiter,
-  resendOtpValidation,
-  validateRequest,
-  authController.resendOtp,
 );
 
 router.post(

@@ -4,7 +4,7 @@ const UserLibrary = require("../../models/UserLibrary");
 async function getMe(req, res, next) {
   try {
     const user = await User.findById(req.auth.userId).select(
-      "email isEmailVerified createdAt",
+      "email createdAt",
     );
 
     if (!user) {
@@ -23,7 +23,6 @@ async function getMe(req, res, next) {
       data: {
         id: user._id,
         email: user.email,
-        isEmailVerified: user.isEmailVerified,
         createdAt: user.createdAt,
         library:library,
       },

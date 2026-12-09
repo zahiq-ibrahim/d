@@ -10,15 +10,11 @@ function hashOtp(userId, otp) {
 }
 
 //generate otp
-async function generateOtp(userId, enforceCoolDown = false) {
+async function generateOtp(userId) {
   const existing = await Otp.findOne({ userId });
 
-  if (
-    enforceCoolDown &&
-    existing &&
-    Date.now() - existing.lastSentAt.getTime() < 60_000
-  ) {
-    throw createError("PLease wait before requesting another Otp", 429);
+  if (existing && Date.now() - existing.lastSentAt.getTime() < 60_000) {
+    throw createError("Please wait before requesting another OTP", 429);
   }
 
   const otp = crypto.randomInt(100000, 1000000).toString();

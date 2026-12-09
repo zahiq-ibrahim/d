@@ -10,38 +10,8 @@ async function signup(req, res, next) {
 
         res.status(201).json({
             success: true,
-            message: "Signup successful. Verify your email using the OTP sent.",
+            message: "Signup successful",
             data: result,
-        });
-    } catch (error) {
-        next(error);
-    }
-}
-
-async function verifyEmail(req, res, next) {
-    try {
-        const result = await authService.verifyEmail(
-            req.body.email,
-            req.body.otp
-        );
-
-        res.status(200).json({
-            success: true,
-            message: "Email verified successfully",
-            data: result,
-        });
-    } catch (error) {
-        next(error);
-    }
-}
-
-async function resendOtp(req, res, next) {
-    try {
-        const result = await authService.resendOtp(req.body.email);
-
-        res.status(200).json({
-            success: true,
-            message: result.message,
         });
     } catch (error) {
         next(error);
@@ -99,8 +69,6 @@ async function resetPassword(req, res, next) {
 
 module.exports = {
     signup,
-    verifyEmail,
-    resendOtp,
     login,
     resetPasswordRequest,
     resetPassword,

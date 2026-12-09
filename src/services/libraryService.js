@@ -5,7 +5,7 @@ const UserLibrary = require("../models/UserLibrary");
 async function getLibrary(userId) {
   try {
     const user = await User.findById(userId).select(
-      "email isEmailVerified createdAt",
+      "email createdAt",
     );
 
     if (!user) {
@@ -27,7 +27,7 @@ async function getLibrary(userId) {
 async function getLibraryUrl(userId) {
   try {
     const user = await User.findById(userId).select(
-      "email isEmailVerified createdAt",
+      "email createdAt",
     );
 
     if (!user) {

@@ -19,19 +19,6 @@ const resetPasswordValidation = [
   body("email").trim().isEmail().withMessage("Enter a valid email address"),
 ];
 
-const verifyOtpValidation = [
-  body("email").trim().isEmail().withMessage("Enter a valid email address"),
-
-  body("otp")
-    .isString()
-    .matches(/^\d{6}$/)
-    .withMessage("OTP must contain exactly 6 digits"),
-];
-
-const resendOtpValidation = [
-  body("email").trim().isEmail().withMessage("Enter a valid email address"),
-];
-
 const resetValidation = [
   body("email").trim().isEmail().withMessage("Enter a valid email address"),
 
@@ -65,8 +52,6 @@ function validateRequest(req, res, next) {
 module.exports = {
   signupValidation,
   loginValidation,
-  verifyOtpValidation,
-  resendOtpValidation,
   resetPasswordValidation,
   resetValidation,
   validateRequest,
