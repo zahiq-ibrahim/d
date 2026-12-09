@@ -36,13 +36,9 @@ async function getLibraryUrl(userId) {
       throw error;
     }
 
-    const url = `https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev/library/${userId}`;
-
-    // const library = await UserLibrary.findOne({
-    //   user: userId,
-    // });
-
-    return url;
+    const appUrl = process.env.APP_URL ||
+      "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev";
+    return new URL("/library/" + encodeURIComponent(userId), appUrl).href;
   } catch (error) {
     throw error;
   }

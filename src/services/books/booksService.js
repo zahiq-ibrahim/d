@@ -77,8 +77,10 @@ async function addBook(bookId, read, caption, userId) {
     if (typeof bookId !== "string" || !bookId.trim()) {
       throw new Error("Book Id is required!");
     }
-    //searchBooksById(id)
-    const response = await searchBooksById(bookId);
+    const [response, library] = await Promise.all([
+      searchBooksById(bookId),
+      libraryService.getLibrary(userId),
+    ]);
 
     const bookData = response[0];
 
@@ -86,11 +88,13 @@ async function addBook(bookId, read, caption, userId) {
       throw new Error("Book not found!");
     }
 
-    //fetch the user library
-    const library = await libraryService.getLibrary(userId);
+    if (!library) {
+      const error = new Error("Library not found!");
+      error.statusCode = 404;
+      throw error;
+    }
 
-    // 3. Check whether the book is already in the library
-    await library.populate("books");
+    await library.populate({ path: "books", select: "openLibraryId" });
 
     const existingBook = library.books.find(
       (book) => book.openLibraryId === bookData.openLibraryId,
@@ -102,8 +106,9 @@ async function addBook(bookId, read, caption, userId) {
       throw error;
     }
 
-    //give cover to getDominantColor
-    const color = await getDominantColor(bookData.coverUrl);
+    const color = bookData.coverUrl
+      ? await getDominantColor(bookData.coverUrl).catch(() => undefined)
+      : undefined;
 
     //set the data of book to custom model
     const book = await UserBook.create({
@@ -228,7 +233,7 @@ async function editBook(bookId, caption, read) {
     }
     book.caption = caption;
     book.read = read;
-    book.save();
+    await book.save();
     return {
       message: "book edited successfully!",
     };

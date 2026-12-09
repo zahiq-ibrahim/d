@@ -1,3 +1,4 @@
-node_modules/.env
+# Installed dependencies
+node_modules/
 # Environment variables
 .env

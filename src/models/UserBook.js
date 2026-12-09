@@ -30,17 +30,17 @@ const userBookSchema = new mongoose.Schema(
 
     publishYear: {
       type: Number,
-      required: true,
+      default: null,
     },
 
     numberOfPages: {
       type: Number,
-      required: true,
+      default: null,
     },
 
     coverUrl: {
         type: String,
-        required: true,
+        default: null,
     },
 
     openLibraryId: {

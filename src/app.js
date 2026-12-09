@@ -20,18 +20,15 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
-// app.use(cors({
-//   origin: "http://localhost:8080",
-//   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-//   allowedHeaders: ["Content-Type", "Authorization"],
-// }));
-
 app.use(
-cors({
-origin: "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev",
-methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-allowedHeaders: ["Content-Type", "Authorization"],
-})
+    cors({
+        origin: [
+            "http://localhost:8080",
+            "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev",
+        ],
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    }),
 );
 
 app.use("/api/v1/health", helloRoutes);

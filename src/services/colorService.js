@@ -2,7 +2,7 @@
 const sharp = require("sharp");
 
 async function getDominantColor(imageUrl) {
-    const response = await fetch(imageUrl);
+    const response = await fetch(imageUrl, { signal: AbortSignal.timeout(2500) });
 
     if (!response.ok) {
         throw new Error(`Failed to fetch image: ${response.status}`);
