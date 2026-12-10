@@ -67,8 +67,15 @@ Open [localhost:8080](http://localhost:8080) and sign up. The API’s local CORS
 - **Share library** copies a read-only link from the frontend you’re using. Localhost links work on your computer. To share with others, deploy the frontend and API, then copy the link from the deployed frontend.
 - For a deployment, set `VITE_API_BASE_URL` to the public API origin and `APP_URL` to the public frontend origin. Allow the frontend origin in the API’s CORS configuration.
 
-## Frontend checks
+## Admin dashboard
 
+Open `/admin` on the frontend to sign in as the configured administrator. The dashboard lists libraries by name and shows total, read, and unread books across all libraries and for each library.
+
+Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` (a bcrypt hash), and `ADMIN_JWT_SECRET` in the backend’s private environment. Use an admin signing secret of at least 32 characters that differs from `JWT_SECRET`. Restart the API after changing these settings. Admin sessions expire after 30 minutes.
+
+## Checks
+
+Run `npm.cmd test` at the project root to check the admin API and session separation.
 Run the frontend checks from `frontend/bookshelf-nook-library/`.
 
 ```powershell

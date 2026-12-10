@@ -9,6 +9,7 @@ const cors = require("cors");
 
 const { connectDB}  = require("./config/database");
 const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 const userRoutes = require("./routes/userRoutes");
 const helloRoutes = require("./routes/helloRoute");
 const booksRoutes = require("./routes/booksRoutes");
@@ -34,6 +35,7 @@ app.use(
 app.use("/api/v1/health", helloRoutes);
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/books", booksRoutes);
 app.use("/library", publicUrlRoutes);
