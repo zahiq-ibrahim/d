@@ -21,16 +21,21 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
+const frontendOrigins = [
+    "http://localhost:8080",
+    "https://zahiq-ibrahim.github.io",
+    "https://bookletnook.store",
+    "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev",
+];
+
 app.use(
-    cors({
-        origin: [
-            "http://localhost:8080",
-            "https://zahiq-ibrahim.github.io",
-            "https://bookletnook.store",
-            "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev",
-        ],
-        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization"],
+    cors((req, callback) => {
+        const isHealthCheck = req.path === "/api/v1/health/hello";
+        callback(null, {
+            origin: isHealthCheck ? [...frontendOrigins, "http://bookletnook.store"] : frontendOrigins,
+            methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+            allowedHeaders: ["Content-Type", "Authorization"],
+        });
     }),
 );
 
