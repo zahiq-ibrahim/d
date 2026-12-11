@@ -25,6 +25,7 @@ app.use(
     cors({
         origin: [
             "http://localhost:8080",
+            "https://zahiq-ibrahim.github.io",
             "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev",
         ],
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

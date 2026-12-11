@@ -1,0 +1,55 @@
+name: Deploy Bookshelf frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: frontend/bookshelf-nook-library
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/bookshelf-nook-library/package-lock.json
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm run build -- --configLoader native
+        env:
+          BOOKSHELF_PAGES_BASE: /${{ github.event.repository.name }}/
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://d-r4va.onrender.com' }}
+      - name: Prepare static routes
+        run: |
+          shell=dist/client/_shell.html
+          test -s "$shell"
+          cp "$shell" dist/client/index.html
+          cp "$shell" dist/client/404.html
+          for route in admin login signup forgot-password reset-password; do
+            mkdir -p "dist/client/$route"
+            cp "$shell" "dist/client/$route/index.html"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend/bookshelf-nook-library/dist/client
+      - uses: actions/deploy-pages@v4
+        id: deployment

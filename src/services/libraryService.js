@@ -38,7 +38,8 @@ async function getLibraryUrl(userId) {
 
     const appUrl = process.env.APP_URL ||
       "https://zahiq-ibrahim-bookshelf-nook-library.book-shelf-api.workers.dev";
-    return new URL("/library/" + encodeURIComponent(userId), appUrl).href;
+    const frontendBase = appUrl.endsWith("/") ? appUrl : `${appUrl}/`;
+    return new URL(`library/${encodeURIComponent(userId)}`, frontendBase).href;
   } catch (error) {
     throw error;
   }
