@@ -69,11 +69,11 @@ Open [localhost:8080](http://localhost:8080) and sign up. The API’s local CORS
 
 ## Deploy to GitHub Pages and Render
 
-Deploy the Express API from this repository as a Render Node web service. Use `npm ci` as the build command and `npm start` as the start command. Keep the existing MongoDB connection in Render’s environment and set `APP_URL` to `https://zahiq-ibrahim.github.io/d/`. Verify the deployed API at `/api/v1/health/hello`.
+Deploy the Express API from this repository as a Render Node web service. Use `npm ci` as the build command and `npm start` as the start command. Keep the existing MongoDB connection in Render’s environment and set `APP_URL` to `https://bookletnook.store/`. Verify the deployed API at `/api/v1/health/hello`.
 
 In **Settings → Pages** for `zahiq-ibrahim/d`, select **GitHub Actions** as the source. If your Render service has a different URL, set `VITE_API_BASE_URL` to that public origin under **Settings → Secrets and variables → Actions → Variables**. The workflow defaults to `https://d-r4va.onrender.com`.
 
-Commit and push frontend changes in the frontend repository first. Then commit its updated submodule reference and the Pages workflow in this repository. Push to `main` or run [the Pages workflow](.github/workflows/pages.yml) manually. The site publishes at `https://zahiq-ibrahim.github.io/d/`.
+Commit and push frontend changes in the frontend repository first. Then commit its updated submodule reference and the Pages workflow in this repository. Push to `main` or run [the Pages workflow](.github/workflows/pages.yml) manually. The workflow uses the path reported by GitHub Pages for the configured site, including the root path for `https://bookletnook.store/`.
 
 The workflow builds a static frontend. Direct links to saved libraries use the Pages fallback and load the library in the browser, even when the initial HTML response has a 404 status. GitHub recommends avoiding real password entry on Pages. See [GitHub Pages usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
